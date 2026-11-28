@@ -25,8 +25,66 @@
     };
   </script>
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Gelombang garis kontur monokrom mengalir halus */
+    @keyframes waveFlowA {
+      0%, 100% { transform: translate3d(0px, 0px, 0) scaleY(1); }
+      50% { transform: translate3d(-48px, 16px, 0) scaleY(1.06); }
+    }
+    @keyframes waveFlowB {
+      0%, 100% { transform: translate3d(0px, 0px, 0) scaleY(1); }
+      50% { transform: translate3d(44px, -18px, 0) scaleY(0.94); }
+    }
+    .wave-group-a {
+      animation: waveFlowA 12s ease-in-out infinite;
+      will-change: transform;
+    }
+    .wave-group-b {
+      animation: waveFlowB 16s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    /* Transisi galeri & kategori ekstra halus */
+    #gallery-track {
+      display: flex;
+      gap: 18px;
+      transition: transform 0.82s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease;
+      will-change: transform, opacity;
+    }
+    .slide-item {
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes smoothReveal {
+      from { opacity: 0; transform: translateY(10px); filter: blur(3px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    .smooth-reveal {
+      animation: smoothReveal 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .cat-btn {
+      color: #A3A3A3;
+      transition: color 0.32s cubic-bezier(0.16, 1, 0.3, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cat-btn:hover { color: #111111; }
+    .cat-btn[aria-selected="true"] {
+      color: #111111;
+      font-weight: 600;
+      transform: translateX(4px);
+    }
+    #cat-indicator {
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+      will-change: transform;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wave-group-a, .wave-group-b { animation: none; }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-neutral-900 selection:text-white">
+
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-neutral-200">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
@@ -81,24 +139,104 @@
     </div>
   </header>
 
-  <main class="flex-1">
-    <section class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
-      <div class="max-w-2xl space-y-3">
-        <h1 class="font-display font-semibold text-3xl sm:text-4xl leading-[1.15] tracking-[-0.025em] text-neutral-900">
-          Contoh pekerjaan dengan hasil terukur.
-        </h1>
-        <p class="text-base text-neutral-600 leading-relaxed text-justify">
-          Setiap proyek dirancang mengikuti kebutuhan operasional klien, mulai dari kecepatan muat di ponsel hingga alur pemesanan yang ringkas.
-        </p>
+  <main class="relative flex-1 overflow-hidden">
+    <!-- Latar Gelombang Kontur Monokrom -->
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+      <svg class="w-[112%] -ml-[6%] h-full" viewBox="0 0 1600 800" fill="none" preserveAspectRatio="xMidYMid slice">
+        <g class="wave-group-a" stroke-linecap="round">
+          <path d="M-80 180 C 260 60, 520 310, 860 190 C 1180 75, 1380 260, 1680 150" stroke="#E5E5E5" stroke-width="1.2" />
+          <path d="M-80 225 C 280 105, 540 355, 880 235 C 1200 120, 1400 305, 1680 195" stroke="#EBEBEB" stroke-width="1.1" />
+          <path d="M-80 270 C 300 150, 560 400, 900 280 C 1220 165, 1420 350, 1680 240" stroke="#F0F0F0" stroke-width="1" />
+        </g>
+        <g class="wave-group-b" stroke-linecap="round">
+          <path d="M-80 540 C 240 650, 580 410, 920 530 C 1240 645, 1420 460, 1680 560" stroke="#E2E2E2" stroke-width="1.2" />
+          <path d="M-80 585 C 260 695, 600 455, 940 575 C 1260 690, 1440 505, 1680 605" stroke="#EAEAEA" stroke-width="1.1" />
+          <path d="M-80 630 C 280 740, 620 500, 960 620 C 1280 735, 1460 550, 1680 650" stroke="#F2F2F2" stroke-width="1" />
+        </g>
+      </svg>
+    </div>
+
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 min-h-[calc(100vh-140px)] flex flex-col justify-between gap-10">
+      <!-- Baris Atas -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-2 flex lg:flex-col gap-6 lg:gap-4 text-xs pt-1">
+          <div>
+            <div class="text-neutral-400">Lokasi</div>
+            <div id="meta-location" class="font-semibold text-neutral-900 mt-0.5">Semarang</div>
+          </div>
+          <div>
+            <div class="text-neutral-400">Tahun</div>
+            <div id="meta-year" class="font-semibold text-neutral-900 mt-0.5">2026</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <h1 id="proj-title" class="font-display font-bold text-3xl sm:text-5xl leading-[1.08] tracking-[-0.03em] text-neutral-900"></h1>
+        </div>
+
+        <div class="lg:col-span-4 space-y-2.5 pt-1">
+          <div id="note-category" class="font-display font-semibold text-xs text-neutral-900"></div>
+          <div class="grid grid-cols-2 gap-4 text-[11px] sm:text-xs text-neutral-500 leading-relaxed">
+            <p id="note-col-1"></p>
+            <p id="note-col-2"></p>
+          </div>
+        </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-x-7 gap-y-2 border-b border-neutral-200 mt-8 text-sm text-neutral-500" role="tablist" aria-label="Filter kategori portofolio">
-        <button type="button" role="tab" aria-selected="true" data-filter="Company Profile" class="portfolio-filter filter-tab whitespace-nowrap hover:text-neutral-900">Company Profile</button>
-        <button type="button" role="tab" aria-selected="false" data-filter="Toko Online" class="portfolio-filter filter-tab whitespace-nowrap hover:text-neutral-900">Toko Online</button>
-        <button type="button" role="tab" aria-selected="false" data-filter="Sistem Web" class="portfolio-filter filter-tab whitespace-nowrap hover:text-neutral-900">Sistem Web</button>
+      <!-- Baris Tengah -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-3 relative">
+          <span id="cat-indicator" class="hidden lg:block absolute left-0 top-0 w-1.5 h-1.5 rounded-full bg-neutral-900 pointer-events-none" aria-hidden="true"></span>
+          <div id="cat-list" class="flex lg:flex-col flex-wrap gap-5 lg:gap-3.5 text-xs sm:text-sm lg:pl-4" role="tablist" aria-label="Kategori portofolio">
+            <button type="button" role="tab" aria-selected="true" data-cat="Company Profile" class="cat-btn text-left">Company Profile</button>
+            <button type="button" role="tab" aria-selected="false" data-cat="Toko Online" class="cat-btn text-left">Toko Online</button>
+            <button type="button" role="tab" aria-selected="false" data-cat="Sistem Web" class="cat-btn text-left">Sistem Web</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-9 relative">
+          <div class="overflow-hidden">
+            <div id="gallery-track"></div>
+          </div>
+
+          <div class="relative z-10 -mt-5 sm:-mt-6 ml-3 sm:ml-6 max-w-md bg-white/95 backdrop-blur-sm px-6 py-5 shadow-[0_24px_48px_-14px_rgba(0,0,0,0.12)] border border-neutral-100 flex items-center justify-between gap-6">
+            <div id="card-caption" class="min-w-0">
+              <div id="card-cat" class="font-display font-semibold text-xs text-neutral-900"></div>
+              <p id="card-sub" class="text-xs text-neutral-500 mt-0.5 truncate"></p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <button id="btn-prev" type="button" aria-label="Sebelumnya" class="w-8 h-8 flex items-center justify-center rounded-full text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button id="btn-next" type="button" aria-label="Berikutnya" class="w-8 h-8 flex items-center justify-center rounded-full text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-3 gap-10 pt-10"></div>
+      <!-- Baris Bawah -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-end pt-4">
+        <div class="sm:col-span-8 lg:col-start-3 lg:col-span-6 space-y-1.5">
+          <button id="detail-btn" type="button" class="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-900 hover:text-neutral-600 transition-colors group">
+            <span class="underline underline-offset-4">Lihat detail</span>
+            <svg class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
+            </svg>
+          </button>
+          <p id="bottom-stack" class="text-xs text-neutral-400 leading-relaxed max-w-md"></p>
+        </div>
+
+        <div class="sm:col-span-4 flex items-end justify-start sm:justify-end gap-2">
+          <span class="w-10 h-[1px] bg-neutral-400 -rotate-45 origin-center mb-4"></span>
+          <span id="proj-index" class="font-display font-bold text-4xl sm:text-5xl tracking-tight text-neutral-900 tabular-nums leading-none">01</span>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -126,18 +264,20 @@
       </div>
     </div>
   </footer>
-  <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/40 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="bg-white rounded-lg border border-neutral-200 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-xl">
+
+  <!-- Modal Detail Studi Kasus -->
+  <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-xl border border-neutral-200 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
       <div class="flex items-center justify-between px-6 py-4 border-b border-neutral-200 sticky top-0 bg-white/95 backdrop-blur-sm z-10">
         <span id="modal-category" class="text-xs font-medium text-neutral-500">Kategori</span>
-        <button id="modal-close-btn" type="button" aria-label="Tutup detail studi kasus" class="w-8 h-8 inline-flex items-center justify-center rounded-md hover:bg-neutral-100 transition-colors text-neutral-700">
+        <button id="modal-close-btn" type="button" aria-label="Tutup detail studi kasus" class="w-8 h-8 inline-flex items-center justify-center rounded-md hover:bg-neutral-100 text-neutral-700">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
           </svg>
         </button>
       </div>
       <div class="p-6 sm:p-8 space-y-6">
-        <img id="modal-image" src="" alt="" class="w-full aspect-video object-cover rounded-md max-w-full h-auto" />
+        <img id="modal-image" src="" alt="" class="w-full aspect-video object-cover rounded-lg" />
         <div>
           <h3 id="modal-title" class="font-display font-semibold text-2xl text-neutral-900"></h3>
           <p id="modal-subtitle" class="text-sm text-neutral-600 mt-1"></p>
@@ -167,11 +307,185 @@
       </div>
     </div>
   </div>
-  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 pointer-events-none transition-all duration-200 bg-neutral-900 text-white text-sm px-4 py-3 rounded-md shadow-lg max-w-sm">
-    <span id="toast-message"></span>
-  </div>
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const PROJECTS = (window.SITE_DATA && window.SITE_DATA.PROJECTS) || [];
+      if (!PROJECTS.length) return;
+
+      let activeCat = 'Company Profile';
+      let currentIdx = 0;
+      let lastSig = '';
+
+      const galleryTrack = document.getElementById('gallery-track');
+      const catIndicator = document.getElementById('cat-indicator');
+      const metaLocation = document.getElementById('meta-location');
+      const metaYear = document.getElementById('meta-year');
+      const projTitle = document.getElementById('proj-title');
+      const noteCategory = document.getElementById('note-category');
+      const noteCol1 = document.getElementById('note-col-1');
+      const noteCol2 = document.getElementById('note-col-2');
+      const cardCat = document.getElementById('card-cat');
+      const cardSub = document.getElementById('card-sub');
+      const bottomStack = document.getElementById('bottom-stack');
+      const projIndex = document.getElementById('proj-index');
+      const caseModal = document.getElementById('case-modal');
+
+      function getList() {
+        return PROJECTS.filter((p) => p.category === activeCat);
+      }
+
+      function getSlideStepPx() {
+        const firstSlide = galleryTrack.querySelector('[data-slide]');
+        if (!firstSlide) return 320;
+        return firstSlide.getBoundingClientRect().width + 18;
+      }
+
+      function moveCatIndicator() {
+        const activeBtn = document.querySelector('.cat-btn[aria-selected="true"]');
+        if (!activeBtn || !catIndicator) return;
+        const y = activeBtn.offsetTop + (activeBtn.offsetHeight / 2) - 3;
+        catIndicator.style.transform = `translate3d(0, ${y}px, 0)`;
+      }
+
+      function updateSlideStates() {
+        galleryTrack.querySelectorAll('[data-slide]').forEach((btn, idx) => {
+          btn.style.opacity = idx === currentIdx ? '1' : '0.52';
+          btn.style.transform = idx === currentIdx ? 'scale(1)' : 'scale(0.97)';
+        });
+      }
+
+      function render(isCategorySwitch = false) {
+        const list = getList();
+        if (!list.length) return;
+        currentIdx = ((currentIdx % list.length) + list.length) % list.length;
+        const active = list[currentIdx];
+
+        const sig = list.map((p) => p.id).join('|');
+        if (sig !== lastSig) {
+          lastSig = sig;
+          galleryTrack.style.opacity = '0';
+          setTimeout(() => {
+            galleryTrack.style.transition = 'none';
+            galleryTrack.innerHTML = list.map((p, idx) => `
+              <button type="button" data-slide="${idx}" class="slide-item shrink-0 w-[260px] sm:w-[320px] aspect-[16/10] overflow-hidden bg-neutral-100 focus:outline-none group">
+                <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+              </button>
+            `).join('');
+            galleryTrack.querySelectorAll('[data-slide]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const target = Number(btn.getAttribute('data-slide'));
+                if (target === currentIdx) openModal();
+                else {
+                  currentIdx = target;
+                  render(false);
+                }
+              });
+            });
+            galleryTrack.style.transform = `translate3d(-${currentIdx * getSlideStepPx()}px, 0, 0)`;
+            void galleryTrack.offsetWidth;
+            galleryTrack.style.transition = '';
+            galleryTrack.style.opacity = '1';
+            updateSlideStates();
+          }, isCategorySwitch ? 140 : 0);
+        } else {
+          galleryTrack.style.transform = `translate3d(-${currentIdx * getSlideStepPx()}px, 0, 0)`;
+          updateSlideStates();
+        }
+
+        [projTitle, noteCol1, noteCol2, cardCat, cardSub, projIndex].forEach((el) => {
+          el.classList.remove('smooth-reveal');
+          void el.offsetWidth;
+          el.classList.add('smooth-reveal');
+        });
+
+        metaLocation.textContent = active.location;
+        metaYear.textContent = active.year;
+        projTitle.textContent = active.title + '.';
+        noteCategory.textContent = active.category;
+        noteCol1.textContent = active.summary;
+        noteCol2.textContent = active.result;
+        cardCat.textContent = active.title;
+        cardSub.textContent = `${active.category} · ${active.location}, ${active.year}`;
+        bottomStack.textContent = `Teknologi utama: ${active.stack}`;
+        projIndex.textContent = String(currentIdx + 1).padStart(2, '0');
+        moveCatIndicator();
+      }
+
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextCat = btn.getAttribute('data-cat');
+          if (nextCat === activeCat) return;
+          activeCat = nextCat;
+          currentIdx = 0;
+          document.querySelectorAll('.cat-btn').forEach((b) => {
+            b.setAttribute('aria-selected', String(b === btn));
+          });
+          render(true);
+        });
+      });
+
+      document.getElementById('btn-prev').addEventListener('click', () => { currentIdx -= 1; render(false); });
+      document.getElementById('btn-next').addEventListener('click', () => { currentIdx += 1; render(false); });
+      window.addEventListener('resize', () => {
+        galleryTrack.style.transform = `translate3d(-${currentIdx * getSlideStepPx()}px, 0, 0)`;
+        moveCatIndicator();
+      });
+
+      function openModal() {
+        const p = getList()[currentIdx];
+        if (!p) return;
+        document.getElementById('modal-category').textContent = `${p.category} — ${p.location} (${p.year})`;
+        document.getElementById('modal-image').src = p.image;
+        document.getElementById('modal-image').alt = p.title;
+        document.getElementById('modal-title').textContent = p.title;
+        document.getElementById('modal-subtitle').textContent = p.summary;
+        document.getElementById('modal-challenge').textContent = p.challenge;
+        document.getElementById('modal-solution').textContent = p.solution;
+        document.getElementById('modal-result').textContent = p.result;
+        document.getElementById('modal-stack').textContent = p.stack;
+        caseModal.classList.remove('hidden');
+        caseModal.classList.add('flex');
+      }
+
+      function closeModal() {
+        caseModal.classList.add('hidden');
+        caseModal.classList.remove('flex');
+      }
+
+      document.getElementById('detail-btn').addEventListener('click', openModal);
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      caseModal.addEventListener('click', (e) => { if (e.target === caseModal) closeModal(); });
+      document.addEventListener('keydown', (e) => {
+        if (!caseModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeModal();
+          return;
+        }
+        if (e.key === 'ArrowRight') { currentIdx += 1; render(false); }
+        if (e.key === 'ArrowLeft') { currentIdx -= 1; render(false); }
+      });
+
+      document.getElementById('modal-inquire-btn').addEventListener('click', () => {
+        const p = getList()[currentIdx];
+        if (!p) return;
+        const layananVal = p.category === 'Toko Online'
+          ? 'Toko Online'
+          : p.category === 'Sistem Web'
+            ? 'Aplikasi Web'
+            : 'Company Profile';
+        const noteText = `Tertarik membuat proyek serupa "${p.title}" (${p.category}). `;
+        try {
+          sessionStorage.setItem('idt_prefill_layanan', layananVal);
+          sessionStorage.setItem('idt_prefill_catatan', noteText);
+        } catch (err) {}
+        window.location.href = 'kontak.html';
+      });
+
+      render(false);
+      requestAnimationFrame(moveCatIndicator);
+    })();
+  </script>
 </body>
 </html>
