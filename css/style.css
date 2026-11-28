@@ -103,32 +103,67 @@ h1, h2, h3, h4, .font-display {
 .faq-content {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.22s ease;
+  opacity: 0;
+  transition: grid-template-rows 0.24s ease, opacity 0.2s ease;
 }
 
 .faq-item[data-open="true"] .faq-content {
   grid-template-rows: 1fr;
+  opacity: 1;
 }
 
-.faq-inner { overflow: hidden; }
-.faq-icon { transition: transform 0.22s ease; }
-.faq-item[data-open="true"] .faq-icon { transform: rotate(45deg); }
+.faq-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faq-icon {
+  transition: transform 0.22s ease;
+}
+
+.faq-item[data-open="true"] .faq-icon {
+  transform: rotate(45deg);
+}
 
 @keyframes driftSlowA {
-  0%, 100% { transform: translate(0px, 0px) scale(1); }
-  33% { transform: translate(65px, -38px) scale(1.12); }
-  66% { transform: translate(-25px, 32px) scale(0.96); }
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+    filter: blur(64px) hue-rotate(0deg);
+  }
+  33% {
+    transform: translate3d(-160px, 90px, 0) scale(1.22);
+    filter: blur(64px) hue-rotate(25deg);
+  }
+  66% {
+    transform: translate3d(110px, -70px, 0) scale(0.9);
+    filter: blur(64px) hue-rotate(-15deg);
+  }
 }
 
 @keyframes driftSlowB {
-  0%, 100% { transform: translate(0px, 0px) scale(1); }
-  40% { transform: translate(-60px, 42px) scale(1.1); }
-  75% { transform: translate(35px, -25px) scale(0.95); }
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+    filter: blur(64px) hue-rotate(0deg);
+  }
+  35% {
+    transform: translate3d(150px, -100px, 0) scale(1.18);
+    filter: blur(64px) hue-rotate(-25deg);
+  }
+  70% {
+    transform: translate3d(-130px, 85px, 0) scale(0.88);
+    filter: blur(64px) hue-rotate(20deg);
+  }
 }
 
 @keyframes driftSlowC {
-  0%, 100% { transform: translate(0px, 0px) scale(1); }
-  50% { transform: translate(55px, -35px) scale(1.08); }
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+    filter: blur(64px) hue-rotate(0deg);
+  }
+  50% {
+    transform: translate3d(190px, -110px, 0) scale(1.25);
+    filter: blur(64px) hue-rotate(30deg);
+  }
 }
 
 @keyframes spinOrbitCW {
@@ -141,12 +176,37 @@ h1, h2, h3, h4, .font-display {
   to { transform: rotate(0deg); }
 }
 
-.anim-blob-a { animation: driftSlowA 10s ease-in-out infinite; }
-.anim-blob-b { animation: driftSlowB 12s ease-in-out infinite; }
-.anim-blob-c { animation: driftSlowC 9s ease-in-out infinite; }
-.anim-orbit { animation: spinOrbitCW 28s linear infinite; transform-origin: 1100px 210px; }
-.anim-orbit-rev { animation: spinOrbitCCW 42s linear infinite; transform-origin: 1100px 210px; }
+.anim-blob-a {
+  animation: driftSlowA 7s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+.anim-blob-b {
+  animation: driftSlowB 8.5s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+.anim-blob-c {
+  animation: driftSlowC 6.5s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+.anim-orbit {
+  animation: spinOrbitCW 24s linear infinite;
+  transform-origin: 1100px 210px;
+}
+
+.anim-orbit-rev {
+  animation: spinOrbitCCW 36s linear infinite;
+  transform-origin: 1100px 210px;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .anim-blob-a, .anim-blob-b, .anim-blob-c, .anim-orbit, .anim-orbit-rev { animation: none; }
+  .anim-blob-a,
+  .anim-blob-b,
+  .anim-blob-c,
+  .anim-orbit,
+  .anim-orbit-rev {
+    animation: none;
+  }
 }
