@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda — Inovasi dan Teknologi</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
+  <link rel="shortcut icon" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+            display: ['"DM Sans"', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-neutral-900 selection:text-white">
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-neutral-200">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-7 h-7 bg-transparent flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.5" y="9" width="2.8" height="10.5" rx="0.6" fill="#111111" />
+            <circle cx="4.9" cy="5.5" r="1.55" fill="#183F35" />
+            <path d="M9.8 9.2H19.6V11.8H16.1V19.5H13.3V11.8H9.8V9.2Z" fill="#111111" />
+            <path d="M16.2 4.6H19.6V8" stroke="#183F35" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="font-display font-semibold text-[16px] tracking-[-0.02em] text-neutral-900">Inovasi dan Teknologi</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm text-neutral-500" aria-label="Navigasi halaman">
+        <a href="index.html" aria-current="page" class="nav-tab hover:text-neutral-900 whitespace-nowrap">Beranda</a>
+        <a href="layanan.html" class="nav-tab hover:text-neutral-900 whitespace-nowrap">Layanan</a>
+        <a href="portofolio.html" class="nav-tab hover:text-neutral-900 whitespace-nowrap">Portofolio</a>
+        <a href="alur-kerja.html" class="nav-tab hover:text-neutral-900 whitespace-nowrap">Alur Kerja</a>
+        <a href="estimasi.html" class="nav-tab hover:text-neutral-900 whitespace-nowrap">Estimasi</a>
+        <a href="faq.html" class="nav-tab hover:text-neutral-900 whitespace-nowrap">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="kontak.html" class="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-neutral-900 hover:text-neutral-600 transition-colors whitespace-nowrap group">
+          <span>Konsultasi</span>
+          <svg class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
+          </svg>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md text-neutral-900 hover:bg-neutral-100 transition-colors">
+          <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-neutral-200">
+      <div class="max-w-6xl mx-auto px-5 py-2 flex flex-col divide-y divide-neutral-100 text-sm">
+        <a href="index.html" class="py-3 font-semibold text-neutral-900">Beranda</a>
+        <a href="layanan.html" class="py-3 text-neutral-800 hover:text-neutral-900">Layanan</a>
+        <a href="portofolio.html" class="py-3 text-neutral-800 hover:text-neutral-900">Portofolio</a>
+        <a href="alur-kerja.html" class="py-3 text-neutral-800 hover:text-neutral-900">Alur Kerja</a>
+        <a href="estimasi.html" class="py-3 text-neutral-800 hover:text-neutral-900">Estimasi</a>
+        <a href="faq.html" class="py-3 text-neutral-800 hover:text-neutral-900">FAQ</a>
+        <a href="kontak.html" class="py-3 font-medium text-neutral-900">Konsultasi &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="relative overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div class="anim-blob-a absolute -top-20 right-[6%] w-[28rem] h-[28rem] rounded-full bg-sky-400/35 blur-3xl"></div>
+        <div class="anim-blob-b absolute top-12 right-[24%] w-[24rem] h-[24rem] rounded-full bg-emerald-400/30 blur-3xl"></div>
+        <div class="anim-blob-c absolute -bottom-20 left-[10%] w-[26rem] h-[26rem] rounded-full bg-amber-300/35 blur-3xl"></div>
+        <div class="anim-blob-a absolute top-1/4 left-[40%] w-[20rem] h-[20rem] rounded-full bg-rose-400/25 blur-3xl"></div>
+        <div class="anim-blob-b absolute -bottom-16 right-[18%] w-[20rem] h-[20rem] rounded-full bg-violet-400/25 blur-3xl"></div>
+        <svg class="w-full h-full opacity-90" viewBox="0 0 1440 600" fill="none" preserveAspectRatio="xMidYMid slice">
+          <g class="anim-orbit">
+            <circle cx="1100" cy="210" r="190" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="5 7" />
+            <circle cx="1290" cy="210" r="5.5" fill="#10B981" fill-opacity="0.85" />
+            <circle cx="910" cy="210" r="5" fill="#0EA5E9" fill-opacity="0.85" />
+          </g>
+          <g class="anim-orbit-rev">
+            <circle cx="1100" cy="210" r="310" stroke="#94A3B8" stroke-opacity="0.3" stroke-width="1.1" />
+            <circle cx="1100" cy="-100" r="5" fill="#F59E0B" fill-opacity="0.85" />
+            <circle cx="1100" cy="520" r="5" fill="#F43F5E" fill-opacity="0.8" />
+            <circle cx="790" cy="210" r="4.5" fill="#8B5CF6" fill-opacity="0.8" />
+          </g>
+          <path d="M-80 480 C 320 370, 640 550, 1100 420 S 1460 330, 1560 380" stroke="#CBD5E1" stroke-opacity="0.65" stroke-width="1.2" />
+        </svg>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="max-w-3xl space-y-6">
+          <h1 class="font-display font-semibold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] tracking-[-0.03em] text-neutral-900">
+            Website bisnis yang rapi, cepat dibuka, dan siap dipakai jualan.
+          </h1>
+          <p class="text-base sm:text-lg text-neutral-600 leading-[1.75] text-justify max-w-2xl">
+            Kami merancang dan membangun website kustom untuk perusahaan, UMKM, klinik, hingga merek ritel di Indonesia. Setiap halaman disusun dengan kode yang bersih, nyaman dibaca di ponsel, dan mudah dikelola tim Anda sendiri.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-3">
+            <a href="estimasi.html" class="inline-flex items-center justify-center h-11 px-6 bg-neutral-900 text-white text-sm font-medium rounded-md hover:bg-neutral-800 transition-colors">
+              Hitung Estimasi Biaya
+            </a>
+            <a href="portofolio.html" class="inline-flex items-center justify-center h-11 px-6 bg-white/75 backdrop-blur-sm text-neutral-900 text-sm font-medium rounded-md border border-neutral-300 hover:border-neutral-900 transition-colors">
+              Lihat Portofolio
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-neutral-200">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+          <div class="lg:col-span-5 space-y-4">
+            <h2 class="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.02em] text-neutral-900">
+              Tentang Inovasi dan Teknologi
+            </h2>
+            <p class="text-sm sm:text-base text-neutral-600 leading-[1.75] text-justify">
+              Inovasi dan Teknologi adalah studio pengembangan web dan sistem digital independen yang berbasis di Semarang. Kami membantu perusahaan, merek ritel, klinik, hingga organisasi membangun kehadiran digital yang rapi, cepat diakses, dan relevan untuk jangka panjang.
+            </p>
+            <p class="text-sm sm:text-base text-neutral-600 leading-[1.75] text-justify">
+              Kami mengutamakan keterbacaan informasi, arsitektur kode yang terawat, serta pengalaman penggunaan yang konsisten di ponsel maupun desktop.
+            </p>
+            <div class="flex flex-wrap items-center gap-6 pt-2 text-sm font-medium">
+              <a href="layanan.html" class="text-neutral-900 hover:text-neutral-600 underline underline-offset-4 transition-colors">
+                Lihat daftar layanan &rarr;
+              </a>
+              <a href="alur-kerja.html" class="text-neutral-500 hover:text-neutral-900 underline underline-offset-4 transition-colors">
+                Pelajari alur kerja
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 divide-y divide-neutral-200 border-t border-b border-neutral-200">
+            <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+              <div class="sm:col-span-4 font-display font-semibold text-sm text-neutral-900">Fokus Utama</div>
+              <p class="sm:col-span-8 text-sm text-neutral-600 leading-relaxed text-justify">
+                Perancangan website company profile, toko online transaksi langsung, landing page kampanye, hingga sistem web operasional yang dibangun sesuai alur kerja bisnis klien.
+              </p>
+            </div>
+            <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+              <div class="sm:col-span-4 font-display font-semibold text-sm text-neutral-900">Tim Internal Langsung</div>
+              <p class="sm:col-span-8 text-sm text-neutral-600 leading-relaxed text-justify">
+                Setiap proyek ditangani langsung oleh desainer antarmuka dan pengembang web kami sejak diskusi awal hingga peluncuran tanpa perantara berlapis.
+              </p>
+            </div>
+            <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+              <div class="sm:col-span-4 font-display font-semibold text-sm text-neutral-900">Kepemilikan Penuh</div>
+              <p class="sm:col-span-8 text-sm text-neutral-600 leading-relaxed text-justify">
+                Seluruh akses domain, server, aset desain, dan kode sumber diserahkan 100% kepada klien setelah proyek selesai, lengkap dengan panduan pengelolaan rutin.
+              </p>
+            </div>
+            <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+              <div class="sm:col-span-4 font-display font-semibold text-sm text-neutral-900">Basis &amp; Jangkauan</div>
+              <p class="sm:col-span-8 text-sm text-neutral-600 leading-relaxed text-justify">
+                Berbasis di Semarang dengan alur koordinasi daring yang terstruktur, melayani klien lintas kota di seluruh Indonesia pada hari Senin–Sabtu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-neutral-200 bg-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-neutral-500">
+      <div class="flex items-center gap-2.5">
+        <span class="w-6 h-6 bg-transparent flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.5" y="9" width="2.8" height="10.5" rx="0.6" fill="#111111" />
+            <circle cx="4.9" cy="5.5" r="1.55" fill="#183F35" />
+            <path d="M9.8 9.2H19.6V11.8H16.1V19.5H13.3V11.8H9.8V9.2Z" fill="#111111" />
+            <path d="M16.2 4.6H19.6V8" stroke="#183F35" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="font-display font-semibold text-neutral-900">Inovasi dan Teknologi</span>
+        <span class="text-xs text-neutral-400">&copy; 2026</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-xs sm:text-sm">
+        <a href="index.html" class="hover:text-neutral-900 transition-colors">Beranda</a>
+        <a href="layanan.html" class="hover:text-neutral-900 transition-colors">Layanan</a>
+        <a href="portofolio.html" class="hover:text-neutral-900 transition-colors">Portofolio</a>
+        <a href="alur-kerja.html" class="hover:text-neutral-900 transition-colors">Alur Kerja</a>
+        <a href="estimasi.html" class="hover:text-neutral-900 transition-colors">Estimasi</a>
+        <a href="kontak.html" class="hover:text-neutral-900 transition-colors">Kontak</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 pointer-events-none transition-all duration-200 bg-neutral-900 text-white text-sm px-4 py-3 rounded-md shadow-lg max-w-sm">
+    <span id="toast-message"></span>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

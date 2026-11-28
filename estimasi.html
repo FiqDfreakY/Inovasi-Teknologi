@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estimasi Biaya — Inovasi dan Teknologi</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
+  <link rel="shortcut icon" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+            display: ['"DM Sans"', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-neutral-900 selection:text-white">
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-neutral-200">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-7 h-7 bg-transparent flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.5" y="9" width="2.8" height="10.5" rx="0.6" fill="#111111" />
+            <circle cx="4.9" cy="5.5" r="1.55" fill="#183F35" />
+            <path d="M9.8 9.2H19.6V11.8H16.1V19.5H13.3V11.8H9.8V9.2Z" fill="#111111" />
+            <path d="M16.2 4.6H19.6V8" stroke="#183F35" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="font-display font-semibold text-[16px] tracking-[-0.02em] text-neutral-900">Inovasi dan Teknologi</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm text-neutral-500" aria-label="Navigasi halaman">
+        <a href="index.html" class="nav-tab hover:text-neutral-900 whitespace-nowrap">Beranda</a>
+        <a href="layanan.html" class="nav-tab hover:text-neutral-900 whitespace-nowrap">Layanan</a>
+        <a href="portofolio.html" class="nav-tab hover:text-neutral-900 whitespace-nowrap">Portofolio</a>
+        <a href="alur-kerja.html" class="nav-tab hover:text-neutral-900 whitespace-nowrap">Alur Kerja</a>
+        <a href="estimasi.html" aria-current="page" class="nav-tab hover:text-neutral-900 whitespace-nowrap">Estimasi</a>
+        <a href="faq.html" class="nav-tab hover:text-neutral-900 whitespace-nowrap">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="kontak.html" class="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-neutral-900 hover:text-neutral-600 transition-colors whitespace-nowrap group">
+          <span>Konsultasi</span>
+          <svg class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
+          </svg>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md text-neutral-900 hover:bg-neutral-100 transition-colors">
+          <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-neutral-200">
+      <div class="max-w-6xl mx-auto px-5 py-2 flex flex-col divide-y divide-neutral-100 text-sm">
+        <a href="index.html" class="py-3 text-neutral-800 hover:text-neutral-900">Beranda</a>
+        <a href="layanan.html" class="py-3 text-neutral-800 hover:text-neutral-900">Layanan</a>
+        <a href="portofolio.html" class="py-3 text-neutral-800 hover:text-neutral-900">Portofolio</a>
+        <a href="alur-kerja.html" class="py-3 text-neutral-800 hover:text-neutral-900">Alur Kerja</a>
+        <a href="estimasi.html" class="py-3 font-semibold text-neutral-900">Estimasi</a>
+        <a href="faq.html" class="py-3 text-neutral-800 hover:text-neutral-900">FAQ</a>
+        <a href="kontak.html" class="py-3 font-medium text-neutral-900">Konsultasi &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+      <div class="max-w-2xl pb-10 border-b border-neutral-200">
+        <h1 class="font-display font-semibold text-3xl sm:text-4xl leading-[1.15] tracking-[-0.025em] text-neutral-900">
+          Simulasi perkiraan biaya proyek.
+        </h1>
+        <p class="text-base text-neutral-600 leading-relaxed text-justify mt-3">
+          Pilih kebutuhan di bawah untuk melihat gambaran rentang anggaran dan waktu pengerjaan. Nilai akhir disesuaikan kembali saat sesi diskusi ruang lingkup.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-10">
+        <div class="lg:col-span-7 space-y-9">
+          <div class="space-y-3">
+            <div class="text-sm font-medium text-neutral-900">Jenis Website</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 bg-neutral-100 rounded-lg">
+              <button type="button" data-est-type="landing" aria-pressed="false" class="est-type-btn seg-btn h-10 px-3 rounded-md text-sm text-neutral-600 hover:text-neutral-900">Landing Page</button>
+              <button type="button" data-est-type="company" aria-pressed="true" class="est-type-btn seg-btn h-10 px-3 rounded-md text-sm text-neutral-600 hover:text-neutral-900">Company Profile</button>
+              <button type="button" data-est-type="ecommerce" aria-pressed="false" class="est-type-btn seg-btn h-10 px-3 rounded-md text-sm text-neutral-600 hover:text-neutral-900">Toko Online</button>
+              <button type="button" data-est-type="webapp" aria-pressed="false" class="est-type-btn seg-btn h-10 px-3 rounded-md text-sm text-neutral-600 hover:text-neutral-900">Aplikasi Web</button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="text-sm font-medium text-neutral-900">Perkiraan Jumlah Halaman</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 bg-neutral-100 rounded-lg">
+              <button type="button" data-est-pages="small" aria-pressed="false" class="est-pages-btn seg-btn h-10 px-3 rounded-md text-sm text-neutral-600 hover:text-neutral-900">1–3 Halaman</button>
+              <button type="button" data-est-pages="medium" aria-pressed="true" class="est-pages-btn seg-btn h-10 px-3 rounded-md text-sm text-neutral-600 hover:text-neutral-900">4–8 Halaman</button>
+              <button type="button" data-est-pages="large" aria-pressed="false" class="est-pages-btn seg-btn h-10 px-3 rounded-md text-sm text-neutral-600 hover:text-neutral-900">9–15 Halaman</button>
+              <button type="button" data-est-pages="custom" aria-pressed="false" class="est-pages-btn seg-btn h-10 px-3 rounded-md text-sm text-neutral-600 hover:text-neutral-900">15+ / Kustom</button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="text-sm font-medium text-neutral-900">Fitur &amp; Integrasi Tambahan</div>
+            <div class="divide-y divide-neutral-200 border-t border-b border-neutral-200">
+              <label class="flex items-center justify-between py-3.5 cursor-pointer group">
+                <span class="flex items-center gap-3">
+                  <input type="checkbox" data-addon="cms" checked class="est-addon-check w-4 h-4 accent-neutral-900 rounded cursor-pointer" />
+                  <span class="text-sm text-neutral-800 group-hover:text-neutral-900">CMS Kelola Konten</span>
+                </span>
+                <span class="text-xs text-neutral-500">+Rp 900 rb</span>
+              </label>
+              <label class="flex items-center justify-between py-3.5 cursor-pointer group">
+                <span class="flex items-center gap-3">
+                  <input type="checkbox" data-addon="seo" checked class="est-addon-check w-4 h-4 accent-neutral-900 rounded cursor-pointer" />
+                  <span class="text-sm text-neutral-800 group-hover:text-neutral-900">SEO Dasar &amp; Analitik</span>
+                </span>
+                <span class="text-xs text-neutral-500">+Rp 600 rb</span>
+              </label>
+              <label class="flex items-center justify-between py-3.5 cursor-pointer group">
+                <span class="flex items-center gap-3">
+                  <input type="checkbox" data-addon="wa" class="est-addon-check w-4 h-4 accent-neutral-900 rounded cursor-pointer" />
+                  <span class="text-sm text-neutral-800 group-hover:text-neutral-900">Integrasi WhatsApp &amp; Lead Form</span>
+                </span>
+                <span class="text-xs text-neutral-500">+Rp 450 rb</span>
+              </label>
+              <label class="flex items-center justify-between py-3.5 cursor-pointer group">
+                <span class="flex items-center gap-3">
+                  <input type="checkbox" data-addon="lang" class="est-addon-check w-4 h-4 accent-neutral-900 rounded cursor-pointer" />
+                  <span class="text-sm text-neutral-800 group-hover:text-neutral-900">Multi-Bahasa (ID / EN)</span>
+                </span>
+                <span class="text-xs text-neutral-500">+Rp 1,2 jt</span>
+              </label>
+              <label class="flex items-center justify-between py-3.5 cursor-pointer group">
+                <span class="flex items-center gap-3">
+                  <input type="checkbox" data-addon="payment" class="est-addon-check w-4 h-4 accent-neutral-900 rounded cursor-pointer" />
+                  <span class="text-sm text-neutral-800 group-hover:text-neutral-900">Payment Gateway (QRIS / VA)</span>
+                </span>
+                <span class="text-xs text-neutral-500">+Rp 1,8 jt</span>
+              </label>
+              <label class="flex items-center justify-between py-3.5 cursor-pointer group">
+                <span class="flex items-center gap-3">
+                  <input type="checkbox" data-addon="hosting" class="est-addon-check w-4 h-4 accent-neutral-900 rounded cursor-pointer" />
+                  <span class="text-sm text-neutral-800 group-hover:text-neutral-900">Domain .com/.id + Hosting 1 Tahun</span>
+                </span>
+                <span class="text-xs text-neutral-500">+Rp 850 rb</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="text-sm font-medium text-neutral-900">Target Jadwal Pengerjaan</div>
+            <div class="grid grid-cols-2 gap-1 p-1 bg-neutral-100 rounded-lg max-w-sm">
+              <button type="button" data-speed="normal" aria-pressed="true" class="est-speed-btn seg-btn h-10 px-4 rounded-md text-sm text-neutral-600 hover:text-neutral-900">Jadwal Standar</button>
+              <button type="button" data-speed="express" aria-pressed="false" class="est-speed-btn seg-btn h-10 px-4 rounded-md text-sm text-neutral-600 hover:text-neutral-900">Prioritas (+25%)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 lg:border-l lg:border-neutral-200 lg:pl-12">
+          <div class="lg:sticky lg:top-24 space-y-6">
+            <div class="flex items-center justify-between pb-4 border-b border-neutral-200">
+              <span class="text-sm font-semibold text-neutral-900">Ringkasan Estimasi</span>
+              <button id="est-reset-btn" type="button" class="text-xs text-neutral-500 hover:text-neutral-900 underline underline-offset-4">Reset</button>
+            </div>
+
+            <div>
+              <div class="text-xs text-neutral-500">Rentang Perkiraan Biaya</div>
+              <div id="est-price-display" class="font-display font-semibold text-2xl sm:text-3xl tracking-tight text-neutral-900 mt-1">
+                Rp 5.000.000 – Rp 6.200.000
+              </div>
+              <div id="est-duration-display" class="text-xs text-neutral-500 mt-1.5">
+                Estimasi pengerjaan: 14–21 hari kerja
+              </div>
+            </div>
+
+            <div class="border-t border-neutral-200 pt-5 space-y-3 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-neutral-500">Jenis Proyek</span>
+                <span id="est-summary-type" class="font-medium text-neutral-900">Company Profile</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-neutral-500">Skala Halaman</span>
+                <span id="est-summary-pages" class="font-medium text-neutral-900">4–8 Halaman</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-neutral-500">Jadwal</span>
+                <span id="est-summary-speed" class="font-medium text-neutral-900">Standar</span>
+              </div>
+              <div class="pt-3 border-t border-neutral-200">
+                <div class="text-neutral-500 text-xs mb-1.5">Fitur terpilih</div>
+                <p id="est-summary-addons" class="text-sm text-neutral-800 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <div class="pt-2 space-y-3">
+              <button id="est-apply-btn" type="button" class="w-full h-11 px-5 bg-neutral-900 text-white text-sm font-medium rounded-md hover:bg-neutral-800 transition-colors">
+                Bawa Ringkasan ke Konsultasi
+              </button>
+              <p class="text-xs text-neutral-500 leading-relaxed text-justify">
+                Pembayaran dibagi dua tahap: 50% di awal setelah kesepakatan brief dan 50% setelah website selesai diuji sebelum serah terima akhir.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-neutral-200 bg-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-neutral-500">
+      <div class="flex items-center gap-2.5">
+        <span class="w-6 h-6 bg-transparent flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.5" y="9" width="2.8" height="10.5" rx="0.6" fill="#111111" />
+            <circle cx="4.9" cy="5.5" r="1.55" fill="#183F35" />
+            <path d="M9.8 9.2H19.6V11.8H16.1V19.5H13.3V11.8H9.8V9.2Z" fill="#111111" />
+            <path d="M16.2 4.6H19.6V8" stroke="#183F35" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="font-display font-semibold text-neutral-900">Inovasi dan Teknologi</span>
+        <span class="text-xs text-neutral-400">&copy; 2026</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-xs sm:text-sm">
+        <a href="index.html" class="hover:text-neutral-900 transition-colors">Beranda</a>
+        <a href="layanan.html" class="hover:text-neutral-900 transition-colors">Layanan</a>
+        <a href="portofolio.html" class="hover:text-neutral-900 transition-colors">Portofolio</a>
+        <a href="alur-kerja.html" class="hover:text-neutral-900 transition-colors">Alur Kerja</a>
+        <a href="estimasi.html" class="hover:text-neutral-900 transition-colors">Estimasi</a>
+        <a href="kontak.html" class="hover:text-neutral-900 transition-colors">Kontak</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 pointer-events-none transition-all duration-200 bg-neutral-900 text-white text-sm px-4 py-3 rounded-md shadow-lg max-w-sm">
+    <span id="toast-message"></span>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — Inovasi dan Teknologi</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
+  <link rel="shortcut icon" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+            display: ['"DM Sans"', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-neutral-900 selection:text-white">
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-neutral-200">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-7 h-7 bg-transparent flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.5" y="9" width="2.8" height="10.5" rx="0.6" fill="#111111" />
+            <circle cx="4.9" cy="5.5" r="1.55" fill="#183F35" />
+            <path d="M9.8 9.2H19.6V11.8H16.1V19.5H13.3V11.8H9.8V9.2Z" fill="#111111" />
+            <path d="M16.2 4.6H19.6V8" stroke="#183F35" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="font-display font-semibold text-[16px] tracking-[-0.02em] text-neutral-900">Inovasi dan Teknologi</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm text-neutral-500" aria-label="Navigasi halaman">
+        <a href="index.html" class="nav-tab hover:text-neutral-900 whitespace-nowrap">Beranda</a>
+        <a href="layanan.html" class="nav-tab hover:text-neutral-900 whitespace-nowrap">Layanan</a>
+        <a href="portofolio.html" class="nav-tab hover:text-neutral-900 whitespace-nowrap">Portofolio</a>
+        <a href="alur-kerja.html" class="nav-tab hover:text-neutral-900 whitespace-nowrap">Alur Kerja</a>
+        <a href="estimasi.html" class="nav-tab hover:text-neutral-900 whitespace-nowrap">Estimasi</a>
+        <a href="faq.html" aria-current="page" class="nav-tab hover:text-neutral-900 whitespace-nowrap">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="kontak.html" class="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-neutral-900 hover:text-neutral-600 transition-colors whitespace-nowrap group">
+          <span>Konsultasi</span>
+          <svg class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
+          </svg>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md text-neutral-900 hover:bg-neutral-100 transition-colors">
+          <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-neutral-200">
+      <div class="max-w-6xl mx-auto px-5 py-2 flex flex-col divide-y divide-neutral-100 text-sm">
+        <a href="index.html" class="py-3 text-neutral-800 hover:text-neutral-900">Beranda</a>
+        <a href="layanan.html" class="py-3 text-neutral-800 hover:text-neutral-900">Layanan</a>
+        <a href="portofolio.html" class="py-3 text-neutral-800 hover:text-neutral-900">Portofolio</a>
+        <a href="alur-kerja.html" class="py-3 text-neutral-800 hover:text-neutral-900">Alur Kerja</a>
+        <a href="estimasi.html" class="py-3 text-neutral-800 hover:text-neutral-900">Estimasi</a>
+        <a href="faq.html" class="py-3 font-semibold text-neutral-900">FAQ</a>
+        <a href="kontak.html" class="py-3 font-medium text-neutral-900">Konsultasi &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-4 space-y-3">
+          <h1 class="font-display font-semibold text-3xl sm:text-4xl leading-[1.15] tracking-[-0.025em] text-neutral-900">
+            Pertanyaan yang sering diajukan.
+          </h1>
+          <p class="text-sm text-neutral-600 leading-relaxed text-justify pt-1">
+            Jika ada kebutuhan khusus seperti migrasi dari website lama atau integrasi API internal, silakan langsung tulis di halaman konsultasi.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 divide-y divide-neutral-200 border-t border-b border-neutral-200">
+          <div class="faq-item" data-open="true">
+            <button type="button" aria-expanded="true" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left">
+              <span class="font-display font-semibold text-base sm:text-lg text-neutral-900">Apakah domain, hosting, dan source code sepenuhnya menjadi milik saya?</span>
+              <span class="faq-icon text-xl text-neutral-500 shrink-0">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner pb-5 pr-8">
+                <p class="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
+                  Ya, 100% menjadi milik Anda. Setelah pelunasan, kami menyerahkan seluruh akses akun domain, server/hosting, serta repositori kode sumber sehingga Anda tidak pernah terkunci pada satu vendor saja.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left">
+              <span class="font-display font-semibold text-base sm:text-lg text-neutral-900">Bagaimana jika saya belum punya materi teks dan foto produk?</span>
+              <span class="faq-icon text-xl text-neutral-500 shrink-0">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner pb-5 pr-8">
+                <p class="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
+                  Tidak masalah. Di tahap awal kami bantu menyusun kerangka naskah berdasarkan wawancara singkat 30 menit tentang bisnis Anda, serta memberi arahan daftar foto yang paling efektif untuk ditampilkan.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left">
+              <span class="font-display font-semibold text-base sm:text-lg text-neutral-900">Apakah website bisa saya perbarui sendiri tanpa mengerti koding?</span>
+              <span class="faq-icon text-xl text-neutral-500 shrink-0">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner pb-5 pr-8">
+                <p class="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
+                  Bisa. Jika Anda memilih paket dengan CMS, kami menyediakan panel admin yang ringkas untuk mengganti teks, harga, artikel, atau foto produk, lengkap dengan panduan singkat berbahasa Indonesia.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left">
+              <span class="font-display font-semibold text-base sm:text-lg text-neutral-900">Berapa kali revisi yang termasuk dalam paket?</span>
+              <span class="faq-icon text-xl text-neutral-500 shrink-0">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner pb-5 pr-8">
+                <p class="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
+                  Kami memberikan dua putaran revisi mayor di tahap desain antarmuka dan dua putaran penyempurnaan di tahap uji coba sebelum rilis agar tampilan benar-benar sesuai sebelum dipublikasikan.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left">
+              <span class="font-display font-semibold text-base sm:text-lg text-neutral-900">Apakah ada biaya bulanan setelah website selesai?</span>
+              <span class="faq-icon text-xl text-neutral-500 shrink-0">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner pb-5 pr-8">
+                <p class="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
+                  Tidak ada biaya langganan wajib dari kami. Anda hanya perlu memperpanjang domain dan hosting setahun sekali sesuai tarif penyedia server. Paket pemeliharaan bulanan bersifat opsional.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-neutral-200 bg-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-neutral-500">
+      <div class="flex items-center gap-2.5">
+        <span class="w-6 h-6 bg-transparent flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.5" y="9" width="2.8" height="10.5" rx="0.6" fill="#111111" />
+            <circle cx="4.9" cy="5.5" r="1.55" fill="#183F35" />
+            <path d="M9.8 9.2H19.6V11.8H16.1V19.5H13.3V11.8H9.8V9.2Z" fill="#111111" />
+            <path d="M16.2 4.6H19.6V8" stroke="#183F35" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="font-display font-semibold text-neutral-900">Inovasi dan Teknologi</span>
+        <span class="text-xs text-neutral-400">&copy; 2026</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-xs sm:text-sm">
+        <a href="index.html" class="hover:text-neutral-900 transition-colors">Beranda</a>
+        <a href="layanan.html" class="hover:text-neutral-900 transition-colors">Layanan</a>
+        <a href="portofolio.html" class="hover:text-neutral-900 transition-colors">Portofolio</a>
+        <a href="alur-kerja.html" class="hover:text-neutral-900 transition-colors">Alur Kerja</a>
+        <a href="estimasi.html" class="hover:text-neutral-900 transition-colors">Estimasi</a>
+        <a href="kontak.html" class="hover:text-neutral-900 transition-colors">Kontak</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 pointer-events-none transition-all duration-200 bg-neutral-900 text-white text-sm px-4 py-3 rounded-md shadow-lg max-w-sm">
+    <span id="toast-message"></span>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
