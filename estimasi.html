@@ -25,6 +25,38 @@
     };
   </script>
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Pilihan teks garis bawah minimalis (tanpa kotak/pil) */
+    .est-tab {
+      position: relative;
+      padding: 0 0 10px 0;
+      color: #737373;
+      font-size: 0.875rem;
+      transition: color 0.16s ease;
+      white-space: nowrap;
+    }
+    .est-tab:hover {
+      color: #111111;
+    }
+    .est-tab::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 1.5px;
+      background-color: #111111;
+      transform: scaleX(0);
+      transition: transform 0.18s ease;
+    }
+    .est-tab[aria-pressed="true"] {
+      color: #111111;
+      font-weight: 600;
+    }
+    .est-tab[aria-pressed="true"]::after {
+      transform: scaleX(1);
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-neutral-900 selection:text-white">
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-neutral-200">
@@ -94,28 +126,31 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-10">
         <div class="lg:col-span-7 space-y-9">
+          <!-- Jenis Website -->
           <div class="space-y-3">
-            <div class="text-sm font-medium text-neutral-900">Jenis Website</div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 bg-neutral-100 rounded-lg">
-              <button type="button" data-est-type="landing" aria-pressed="false" class="est-type-btn seg-btn h-10 px-3 rounded-md text-sm text-neutral-600 hover:text-neutral-900">Landing Page</button>
-              <button type="button" data-est-type="company" aria-pressed="true" class="est-type-btn seg-btn h-10 px-3 rounded-md text-sm text-neutral-600 hover:text-neutral-900">Company Profile</button>
-              <button type="button" data-est-type="ecommerce" aria-pressed="false" class="est-type-btn seg-btn h-10 px-3 rounded-md text-sm text-neutral-600 hover:text-neutral-900">Toko Online</button>
-              <button type="button" data-est-type="webapp" aria-pressed="false" class="est-type-btn seg-btn h-10 px-3 rounded-md text-sm text-neutral-600 hover:text-neutral-900">Aplikasi Web</button>
+            <div class="text-xs font-medium text-neutral-500">Jenis Website</div>
+            <div class="flex flex-wrap items-center gap-x-7 gap-y-2 border-b border-neutral-200">
+              <button type="button" data-est-type="landing" aria-pressed="false" class="est-type-btn est-tab">Landing Page</button>
+              <button type="button" data-est-type="company" aria-pressed="true" class="est-type-btn est-tab">Company Profile</button>
+              <button type="button" data-est-type="ecommerce" aria-pressed="false" class="est-type-btn est-tab">Toko Online</button>
+              <button type="button" data-est-type="webapp" aria-pressed="false" class="est-type-btn est-tab">Aplikasi Web</button>
             </div>
           </div>
 
+          <!-- Perkiraan Jumlah Halaman -->
           <div class="space-y-3">
-            <div class="text-sm font-medium text-neutral-900">Perkiraan Jumlah Halaman</div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 bg-neutral-100 rounded-lg">
-              <button type="button" data-est-pages="small" aria-pressed="false" class="est-pages-btn seg-btn h-10 px-3 rounded-md text-sm text-neutral-600 hover:text-neutral-900">1–3 Halaman</button>
-              <button type="button" data-est-pages="medium" aria-pressed="true" class="est-pages-btn seg-btn h-10 px-3 rounded-md text-sm text-neutral-600 hover:text-neutral-900">4–8 Halaman</button>
-              <button type="button" data-est-pages="large" aria-pressed="false" class="est-pages-btn seg-btn h-10 px-3 rounded-md text-sm text-neutral-600 hover:text-neutral-900">9–15 Halaman</button>
-              <button type="button" data-est-pages="custom" aria-pressed="false" class="est-pages-btn seg-btn h-10 px-3 rounded-md text-sm text-neutral-600 hover:text-neutral-900">15+ / Kustom</button>
+            <div class="text-xs font-medium text-neutral-500">Perkiraan Jumlah Halaman</div>
+            <div class="flex flex-wrap items-center gap-x-7 gap-y-2 border-b border-neutral-200">
+              <button type="button" data-est-pages="small" aria-pressed="false" class="est-pages-btn est-tab">1–3 Halaman</button>
+              <button type="button" data-est-pages="medium" aria-pressed="true" class="est-pages-btn est-tab">4–8 Halaman</button>
+              <button type="button" data-est-pages="large" aria-pressed="false" class="est-pages-btn est-tab">9–15 Halaman</button>
+              <button type="button" data-est-pages="custom" aria-pressed="false" class="est-pages-btn est-tab">15+ / Kustom</button>
             </div>
           </div>
 
+          <!-- Fitur Tambahan -->
           <div class="space-y-3">
-            <div class="text-sm font-medium text-neutral-900">Fitur &amp; Integrasi Tambahan</div>
+            <div class="text-xs font-medium text-neutral-500">Fitur &amp; Integrasi Tambahan</div>
             <div class="divide-y divide-neutral-200 border-t border-b border-neutral-200">
               <label class="flex items-center justify-between py-3.5 cursor-pointer group">
                 <span class="flex items-center gap-3">
@@ -162,15 +197,17 @@
             </div>
           </div>
 
+          <!-- Target Jadwal -->
           <div class="space-y-3">
-            <div class="text-sm font-medium text-neutral-900">Target Jadwal Pengerjaan</div>
-            <div class="grid grid-cols-2 gap-1 p-1 bg-neutral-100 rounded-lg max-w-sm">
-              <button type="button" data-speed="normal" aria-pressed="true" class="est-speed-btn seg-btn h-10 px-4 rounded-md text-sm text-neutral-600 hover:text-neutral-900">Jadwal Standar</button>
-              <button type="button" data-speed="express" aria-pressed="false" class="est-speed-btn seg-btn h-10 px-4 rounded-md text-sm text-neutral-600 hover:text-neutral-900">Prioritas (+25%)</button>
+            <div class="text-xs font-medium text-neutral-500">Target Jadwal Pengerjaan</div>
+            <div class="flex flex-wrap items-center gap-x-7 gap-y-2 border-b border-neutral-200">
+              <button type="button" data-speed="normal" aria-pressed="true" class="est-speed-btn est-tab">Jadwal Standar</button>
+              <button type="button" data-speed="express" aria-pressed="false" class="est-speed-btn est-tab">Prioritas (+25%)</button>
             </div>
           </div>
         </div>
 
+        <!-- Ringkasan Estimasi -->
         <div class="lg:col-span-5 lg:border-l lg:border-neutral-200 lg:pl-12">
           <div class="lg:sticky lg:top-24 space-y-6">
             <div class="flex items-center justify-between pb-4 border-b border-neutral-200">
