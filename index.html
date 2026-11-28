@@ -25,6 +25,34 @@
     };
   </script>
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Animasi Pembuka: Fokus Lensa */
+    .focus-reveal {
+      opacity: 0;
+      transform: scale(1.035) translateY(10px);
+      filter: blur(12px);
+      transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.page-loaded .focus-reveal {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
+    }
+    .focus-delay-1 { transition-delay: 0.05s; }
+    .focus-delay-2 { transition-delay: 0.17s; }
+    .focus-delay-3 { transition-delay: 0.29s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .focus-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-neutral-900 selection:text-white">
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-neutral-200">
@@ -107,13 +135,13 @@
 
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
         <div class="max-w-3xl space-y-6">
-          <h1 class="font-display font-semibold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] tracking-[-0.03em] text-neutral-900">
+          <h1 class="focus-reveal focus-delay-1 font-display font-semibold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] tracking-[-0.03em] text-neutral-900">
             Website bisnis yang rapi, cepat dibuka, dan siap dipakai jualan.
           </h1>
-          <p class="text-base sm:text-lg text-neutral-600 leading-[1.75] text-justify max-w-2xl">
+          <p class="focus-reveal focus-delay-2 text-base sm:text-lg text-neutral-600 leading-[1.75] text-justify max-w-2xl">
             Kami merancang dan membangun website kustom untuk perusahaan, UMKM, klinik, hingga merek ritel di Indonesia. Setiap halaman disusun dengan kode yang bersih, nyaman dibaca di ponsel, dan mudah dikelola tim Anda sendiri.
           </p>
-          <div class="flex flex-wrap items-center gap-3 pt-3">
+          <div class="focus-reveal focus-delay-3 flex flex-wrap items-center gap-3 pt-3">
             <a href="estimasi.html" class="inline-flex items-center justify-center h-11 px-6 bg-neutral-900 text-white text-sm font-medium rounded-md hover:bg-neutral-800 transition-colors">
               Hitung Estimasi Biaya
             </a>
@@ -210,5 +238,12 @@
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      requestAnimationFrame(() => {
+        setTimeout(() => document.body.classList.add('page-loaded'), 60);
+      });
+    });
+  </script>
 </body>
 </html>
